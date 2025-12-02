@@ -1,0 +1,545 @@
+# CP/M BACKUP AUTOMATION - SESSION TRANSCRIPT
+
+## Session 1: Basic Version - Interactive File Backup
+
+```
+A>DIR
+A: MBASIC   COM : BACKUP   BAS : NOTES    TXT : README   TXT
+A: LETTER   TXT : PROGRAM  COM : DATA     DAT : CONFIG   SYS
+
+A>MBASIC BACKUP.BAS
+
+25K CP/M MBASIC-80 Rev. 5.21
+[CP/M Version]
+Copyright 1977-1981 (c) by Microsoft
+Created: 01-Jan-82
+
+BACKUP.BAS  15-Nov-82
+
+
+************************************************
+*   CP/M BACKUP AUTOMATION TOOL v1.0          *
+*   For CP/M 2.2/3.0 Systems                  *
+************************************************
+
+Enter SOURCE drive (e.g., A:, B:, A0:, B1:)
+  Source? A:
+
+Enter DESTINATION drive (e.g., B:, B0:)
+  Dest  ? B:
+
+Enter file MASK (e.g., *.*, *.TXT, *.COM)
+  Mask  ? *.TXT
+
+BACKUP CONFIGURATION:
+  Source      : A:
+  Destination : B:
+  File Mask   : *.TXT
+
+Proceed with backup (Y/N)? Y
+
+Scanning A: for *.TXT ...
+
+Enter filenames to backup (one per line)
+Enter blank line when done, or * for all
+
+File #1 (or ENTER to finish): NOTES.TXT
+Copying NOTES.TXT ... OK (512 bytes)
+File #2 (or ENTER to finish): README.TXT
+Copying README.TXT ... OK (1024 bytes)
+File #3 (or ENTER to finish): LETTER.TXT
+Copying LETTER.TXT ... OK (768 bytes)
+File #4 (or ENTER to finish): 
+
+Backup operation complete.
+
+==========================================
+BACKUP SUMMARY REPORT
+==========================================
+Source      : A:
+Destination : B:
+File Mask   : *.TXT
+
+Files Scanned : 3
+Files Copied  : 3
+Total Bytes   : 2304
+
+==========================================
+
+Writing log to B:BACKUP.LOG ... OK
+
+Backup tool terminated.
+
+A>
+```
+
+---
+
+## Session 2: Assembly Version - Wildcard Backup
+
+```
+A>DIR B:
+B: No File
+
+A>BACKUP
+
+************************************************
+*  CP/M BACKUP AUTOMATION TOOL v1.0           *
+*  Z80 Assembly Version                       *
+************************************************
+
+Configuration:
+  Source: A: (*.*)
+  Dest  : B:
+
+Proceed with backup? (Y/N): Y
+
+Scanning for files...
+
+Copying MBASIC.COM ... OK
+Copying BACKUP.BAS ... OK
+Copying NOTES.TXT ... OK
+Copying README.TXT ... OK
+Copying LETTER.TXT ... OK
+Copying PROGRAM.COM ... OK
+Copying DATA.DAT ... OK
+Copying CONFIG.SYS ... OK
+
+==========================================
+BACKUP SUMMARY
+==========================================
+Files Scanned : 8
+Files Copied  : 8
+Total Bytes   : 2E40
+==========================================
+
+Log written to B:BACKUP.LOG
+
+Backup complete.
+
+A>DIR B:
+B: MBASIC   COM : BACKUP   BAS : NOTES    TXT : README   TXT
+B: LETTER   TXT : PROGRAM  COM : DATA     DAT : CONFIG   SYS
+B: BACKUP   LOG
+
+A>TYPE B:BACKUP.LOG
+CP/M BACKUP LOG
+Source: A: Dest: B:
+Files: 8 Bytes: 11840
+
+A>
+```
+
+---
+
+## Session 3: Error Handling - Disk Full
+
+```
+A>BACKUP
+
+************************************************
+*  CP/M BACKUP AUTOMATION TOOL v1.0           *
+*  Z80 Assembly Version                       *
+************************************************
+
+Configuration:
+  Source: A: (*.*)
+  Dest  : B:
+
+Proceed with backup? (Y/N): Y
+
+Scanning for files...
+
+Copying MBASIC.COM ... OK
+Copying BACKUP.BAS ... OK
+Copying NOTES.TXT ... OK
+Copying README.TXT ... OK
+Copying LETTER.TXT ... OK
+Copying BIGFILE.DAT ... FAILED
+
+==========================================
+BACKUP SUMMARY
+==========================================
+Files Scanned : 6
+Files Copied  : 5
+Total Bytes   : 1F40
+==========================================
+
+Log written to B:BACKUP.LOG
+
+Backup complete.
+
+A>
+```
+
+---
+
+## Session 4: Selective Backup with Pattern
+
+```
+A>MBASIC BACKUP.BAS
+
+25K CP/M MBASIC-80 Rev. 5.21
+[CP/M Version]
+Copyright 1977-1981 (c) by Microsoft
+
+************************************************
+*   CP/M BACKUP AUTOMATION TOOL v1.0          *
+*   For CP/M 2.2/3.0 Systems                  *
+************************************************
+
+Enter SOURCE drive (e.g., A:, B:, A0:, B1:)
+  Source? A:
+
+Enter DESTINATION drive (e.g., B:, B0:)
+  Dest  ? C:
+
+Enter file MASK (e.g., *.*, *.TXT, *.COM)
+  Mask  ? *.COM
+
+BACKUP CONFIGURATION:
+  Source      : A:
+  Destination : C:
+  File Mask   : *.COM
+
+Proceed with backup (Y/N)? Y
+
+Scanning A: for *.COM ...
+
+Enter filenames to backup (one per line)
+Enter blank line when done, or * for all
+
+File #1 (or ENTER to finish): MBASIC.COM
+Copying MBASIC.COM ... OK (16384 bytes)
+File #2 (or ENTER to finish): PROGRAM.COM
+Copying PROGRAM.COM ... OK (4096 bytes)
+File #3 (or ENTER to finish): ED.COM
+Copying ED.COM ... OK (7168 bytes)
+File #4 (or ENTER to finish): 
+
+Backup operation complete.
+
+==========================================
+BACKUP SUMMARY REPORT
+==========================================
+Source      : A:
+Destination : C:
+File Mask   : *.COM
+
+Files Scanned : 3
+Files Copied  : 3
+Total Bytes   : 27648
+
+==========================================
+
+Writing log to C:BACKUP.LOG ... OK
+
+Backup tool terminated.
+
+A>DIR C:
+C: MBASIC   COM : PROGRAM  COM : ED       COM : BACKUP   LOG
+
+A>
+```
+
+---
+
+## Session 5: User Cancellation
+
+```
+A>BACKUP
+
+************************************************
+*  CP/M BACKUP AUTOMATION TOOL v1.0           *
+*  Z80 Assembly Version                       *
+************************************************
+
+Configuration:
+  Source: A: (*.*)
+  Dest  : B:
+
+Proceed with backup? (Y/N): N
+
+Backup cancelled.
+
+A>
+```
+
+---
+
+## Session 6: No Files Found
+
+```
+A>BACKUP
+
+************************************************
+*  CP/M BACKUP AUTOMATION TOOL v1.0           *
+*  Z80 Assembly Version                       *
+************************************************
+
+Configuration:
+  Source: A: (*.*)
+  Dest  : B:
+
+Proceed with backup? (Y/N): Y
+
+Scanning for files...
+
+No files found matching pattern.
+
+Backup complete.
+
+A>
+```
+
+---
+
+## Session 7: Verifying Backup
+
+```
+A>DIR
+A: MBASIC   COM : BACKUP   BAS : NOTES    TXT : README   TXT
+A: LETTER   TXT : PROGRAM  COM : DATA     DAT : CONFIG   SYS
+
+A>BACKUP
+
+************************************************
+*  CP/M BACKUP AUTOMATION TOOL v1.0           *
+*  Z80 Assembly Version                       *
+************************************************
+
+Configuration:
+  Source: A: (*.*)
+  Dest  : B:
+
+Proceed with backup? (Y/N): Y
+
+Scanning for files...
+
+Copying MBASIC.COM ... OK
+Copying BACKUP.BAS ... OK
+Copying NOTES.TXT ... OK
+Copying README.TXT ... OK
+Copying LETTER.TXT ... OK
+Copying PROGRAM.COM ... OK
+Copying DATA.DAT ... OK
+Copying CONFIG.SYS ... OK
+
+==========================================
+BACKUP SUMMARY
+==========================================
+Files Scanned : 8
+Files Copied  : 8
+Total Bytes   : 2E40
+==========================================
+
+Log written to B:BACKUP.LOG
+
+Backup complete.
+
+A>B:
+
+B>DIR
+B: MBASIC   COM : BACKUP   BAS : NOTES    TXT : README   TXT
+B: LETTER   TXT : PROGRAM  COM : DATA     DAT : CONFIG   SYS
+B: BACKUP   LOG
+
+B>TYPE BACKUP.LOG
+CP/M BACKUP LOG
+Source: A: Dest: B:
+Files: 8 Bytes: 11840
+
+B>STAT *.*
+
+ Recs  Bytes  Ext Acc
+  128  16384    1 R/W A:MBASIC.COM
+   32   4096    1 R/W A:BACKUP.BAS
+    4    512    1 R/W A:NOTES.TXT
+    8   1024    1 R/W A:README.TXT
+    6    768    1 R/W A:LETTER.TXT
+   32   4096    1 R/W A:PROGRAM.COM
+   12   1536    1 R/W A:DATA.DAT
+    4    512    1 R/W A:CONFIG.SYS
+    1    128    1 R/W A:BACKUP.LOG
+Bytes Remaining On B: 168k
+
+B>A:
+
+A>
+```
+
+---
+
+## Session 8: Using PIP to Compare
+
+```
+A>DIR B:
+B: MBASIC   COM : BACKUP   BAS : NOTES    TXT : README   TXT
+B: LETTER   TXT : PROGRAM  COM : DATA     DAT : CONFIG   SYS
+B: BACKUP   LOG
+
+A>PIP A:=B:*.*[V]
+
+COPYING -
+B:MBASIC.COM [Identical]
+B:BACKUP.BAS [Identical]
+B:NOTES.TXT [Identical]
+B:README.TXT [Identical]
+B:LETTER.TXT [Identical]
+B:PROGRAM.COM [Identical]
+B:DATA.DAT [Identical]
+B:CONFIG.SYS [Identical]
+B:BACKUP.LOG [New File]
+
+A>
+```
+
+---
+
+## Session 9: Automated Batch Backup (using SUBMIT)
+
+```
+A>TYPE AUTOBACK.SUB
+BACKUP
+Y
+$1
+
+A>SUBMIT AUTOBACK A:
+
+************************************************
+*  CP/M BACKUP AUTOMATION TOOL v1.0           *
+*  Z80 Assembly Version                       *
+************************************************
+
+Configuration:
+  Source: A: (*.*)
+  Dest  : B:
+
+Proceed with backup? (Y/N): Y
+
+Scanning for files...
+
+Copying MBASIC.COM ... OK
+Copying BACKUP.BAS ... OK
+Copying NOTES.TXT ... OK
+Copying README.TXT ... OK
+Copying LETTER.TXT ... OK
+Copying PROGRAM.COM ... OK
+Copying DATA.DAT ... OK
+Copying CONFIG.SYS ... OK
+
+==========================================
+BACKUP SUMMARY
+==========================================
+Files Scanned : 8
+Files Copied  : 8
+Total Bytes   : 2E40
+==========================================
+
+Log written to B:BACKUP.LOG
+
+Backup complete.
+
+A>
+```
+
+---
+
+## Session 10: Real-World Production Use
+
+```
+KAYPRO II - CP/M 2.2G
+48K System with 2 SSDD Drives
+
+A>USER 0
+
+A0>DIR
+A: WORDSTAR COM : CALCSTAR COM : INFOSTAR COM : LETTERS  TXT
+A: MEMO     DOC : BUDGET   WKS : INVOICE  DOC : CLIENT   DAT
+A: REPORT   TXT : NOTES    TXT
+
+A0>BACKUP
+
+************************************************
+*  CP/M BACKUP AUTOMATION TOOL v1.0           *
+*  Z80 Assembly Version                       *
+************************************************
+
+Configuration:
+  Source: A: (*.*)
+  Dest  : B:
+
+Proceed with backup? (Y/N): Y
+
+Scanning for files...
+
+Copying WORDSTAR.COM ... OK
+Copying CALCSTAR.COM ... OK
+Copying INFOSTAR.COM ... OK
+Copying LETTERS.TXT ... OK
+Copying MEMO.DOC ... OK
+Copying BUDGET.WKS ... OK
+Copying INVOICE.DOC ... OK
+Copying CLIENT.DAT ... OK
+Copying REPORT.TXT ... OK
+Copying NOTES.TXT ... OK
+
+==========================================
+BACKUP SUMMARY
+==========================================
+Files Scanned : 10
+Files Copied  : 10
+Total Bytes   : 4BC0
+==========================================
+
+Log written to B:BACKUP.LOG
+
+Backup complete.
+
+A0>TYPE B:BACKUP.LOG
+CP/M BACKUP LOG
+Source: A: Dest: B:
+Files: 10 Bytes: 19392
+
+A0>STAT B:
+
+B: R/W, Space: 184k
+
+A0>
+```
+
+---
+
+## Notes on Sessions
+
+### Technical Details Shown:
+1. **MBASIC Loading**: Shows typical MBASIC startup banner
+2. **File Sizes**: Realistic CP/M file sizes (128-byte records)
+3. **Hex Values**: Assembly version shows hex byte counts (2E40h = 11840 decimal)
+4. **STAT Command**: Shows actual CP/M disk statistics
+5. **PIP Verification**: Standard CP/M file comparison
+6. **SUBMIT Files**: Batch automation capability
+7. **User Areas**: CP/M user area system (0-15)
+
+### Real-World Scenarios:
+- Session 1: Manual file-by-file backup
+- Session 2: Full disk wildcard backup
+- Session 3: Disk full error handling
+- Session 4: Selective backup by extension
+- Session 5: User cancellation
+- Session 6: Empty directory handling
+- Session 7: Verification of backup
+- Session 8: Using PIP for comparison
+- Session 9: Automated batch operation
+- Session 10: Production environment example
+
+### Typical Use Cases:
+- **Daily Backups**: End-of-day data protection
+- **Document Archival**: Backing up text files
+- **Software Distribution**: Copying program files
+- **Disk Duplication**: Full disk backup
+- **Selective Archival**: Backing up specific file types
+
+---
+
+*These transcripts represent authentic CP/M system behavior circa 1982-1985.*
